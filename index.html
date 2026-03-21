@@ -1,88 +1,143 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>AI Future Predictor</title>
-
-<style>
-
-body{
-    font-family: Arial, sans-serif;
-    text-align: center;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    margin: 0;
-    padding: 0;
-}
-
-.container{
-    background: white;
-    width: 350px;
-    margin: 80px auto;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
-}
-
-h1{
-    color: #4a3f8a;
-}
-
-input{
-    width: 90%;
-    padding: 10px;
-    margin: 10px 0;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    font-size: 14px;
-}
-
-button{
-    padding: 12px 20px;
-    background: linear-gradient(90deg, #ff7eb3, #ff758c);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover{
-    transform: scale(1.05);
-    background: linear-gradient(90deg, #ff758c, #ff7eb3);
-}
-
-#result{
-    margin-top: 20px;
-    font-size: 16px;
-    color: #333;
-    white-space: pre-line;
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Future Predictor</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Creepster&family=Exo+2:wght@400;700;900&display=swap" rel="stylesheet"/>
 </head>
-
 <body>
 
-<div class="container">
+  <!-- CINEMATIC INTRO -->
+  <div id="cinematic-intro">
+    <div id="intro-text">
+      <p class="crawl-line" style="animation-delay:0.5s">In a world...</p>
+      <p class="crawl-line" style="animation-delay:1.5s">where your future is embarrassingly predictable...</p>
+      <p class="crawl-line" style="animation-delay:2.8s">one AI dared to expose the truth.</p>
+      <p class="crawl-line big" style="animation-delay:4.2s">THE ORACLE AWAKENS</p>
+      <p class="crawl-line small" style="animation-delay:5.5s">(and it has zero chill)</p>
+    </div>
+    <button id="skip-intro" onclick="skipIntro()">Skip ⏭</button>
+  </div>
 
-<h1>AI Future Predictor</h1>
+  <!-- LIGHTNING CANVAS -->
+  <canvas id="lightning-canvas"></canvas>
 
-<input type="text" id="name" placeholder="Enter your name">
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confetti-canvas"></canvas>
 
-<input type="text" id="color" placeholder="Favorite color">
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
 
-<input type="text" id="hobby" placeholder="Your hobby">
+    <!-- EVIL EYE -->
+    <div id="evil-eye-wrapper">
+      <div id="evil-eye">
+        <div id="eye-outer">
+          <div id="eye-mid">
+            <div id="eye-inner">
+              <div id="pupil"></div>
+            </div>
+          </div>
+        </div>
+        <div id="eye-lashes"></div>
+      </div>
+      <p id="eye-label">👁️ THE ORACLE WATCHES</p>
+    </div>
 
-<br>
+    <div class="container">
+      <h1>🔮Your DESTINY</h1>
+      <p class="subtitle">Brutally honest. Cosmically accurate. Absolutely unhinged.</p>
 
-<button onclick="predictFuture()">Predict My Future</button>
+      <!-- INPUTS -->
+      <div class="input-group">
+        <input type="text" id="name" placeholder="Your name (the universe needs to judge you)" />
+        <input type="text" id="color" placeholder="Favorite color (this says everything)" />
+        <input type="text" id="hobby" placeholder="Your hobby (prepare to be roasted)" />
+      </div>
 
-<p id="result"></p>
+      <div id="error-msg" class="error-msg hidden">⚠️ The Oracle demands all fields be filled, mortal!</div>
 
-</div>
+      <!-- MOOD SELECTOR -->
+      <div class="mood-section">
+        <p class="mood-label">🎭 Select your current energy:</p>
+        <div class="mood-buttons">
+          <button class="mood-btn active" data-mood="cool" onclick="selectMood(this)">😎 Cool</button>
+          <button class="mood-btn" data-mood="lazy" onclick="selectMood(this)">😴 Lazy</button>
+          <button class="mood-btn" data-mood="chaotic" onclick="selectMood(this)">🤯 Chaotic</button>
+          <button class="mood-btn" data-mood="iconic" onclick="selectMood(this)">👑 Iconic</button>
+        </div>
+      </div>
 
-<script src="script.js"></script>
+      <!-- ACTION BUTTONS -->
+      <div class="action-buttons">
+        <button id="predict-btn" onclick="predictFuture()">🔮 Reveal My Fate</button>
+        <button id="roast-btn" onclick="roastMode()">🎤 Roast Me Instead</button>
+      </div>
 
+      <!-- CRYSTAL BALL -->
+      <div id="crystal-ball-wrapper" class="hidden">
+        <div id="crystal-ball">
+          <div id="ball-glow"></div>
+          <div id="ball-inner">
+            <span id="ball-text">✨</span>
+          </div>
+          <div class="ball-shine"></div>
+          <div class="ball-shine2"></div>
+        </div>
+        <p id="oracle-status">The Oracle is thinking...</p>
+      </div>
+
+      <!-- FORTUNE CARD -->
+      <div id="card-wrapper" class="hidden">
+        <div id="fortune-card" onclick="flipCard()">
+          <div id="card-front">
+            <div class="card-symbol">🌌</div>
+            <p>Click to reveal your fate</p>
+          </div>
+          <div id="card-back">
+            <div id="rarity-badge"></div>
+            <div id="prediction-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REACTION BUTTONS -->
+      <div id="reaction-section" class="hidden">
+        <p class="reaction-label">How do you feel about this?</p>
+        <div class="reaction-buttons">
+          <button class="react-btn" onclick="react('dead')">💀 I'm dead</button>
+          <button class="react-btn" onclick="react('whyme')">😭 Why me</button>
+          <button class="react-btn" onclick="react('knew')">👑 I knew it</button>
+        </div>
+        <p id="reaction-response"></p>
+      </div>
+
+      <!-- CHANGE FUTURE + RAGE METER -->
+      <div id="change-section" class="hidden">
+        <button id="change-btn" onclick="changeFuture()">😤 Change My Future</button>
+        <div id="rage-meter-wrapper">
+          <p class="rage-label">☠️ Universe Rage Level:</p>
+          <div id="rage-bar-bg">
+            <div id="rage-bar"></div>
+          </div>
+          <p id="rage-percent">0%</p>
+        </div>
+        <p id="scold-msg"></p>
+      </div>
+
+      <!-- PREDICTION HISTORY -->
+      <div id="history-section" class="hidden">
+        <div class="history-header">
+          <p class="history-title">📜 Your Cursed History</p>
+          <button class="clear-btn" onclick="clearHistory()">🗑️ Forget Everything</button>
+        </div>
+        <div id="history-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
